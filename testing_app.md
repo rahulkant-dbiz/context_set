@@ -222,3 +222,40 @@ Session token is stored in an HTTP-only cookie. Refresh tokens extend sessions u
 | Info | New shipment assigned to driver |
 | Success | Invoice paid |
 | Warning | Vehicle due for maintenance |
+
+---
+
+## Recent Changes
+
+### Mock Authentication System Implementation (June 2026)
+**PR:** [#10 - Create auth setup with login and logout pages](https://github.com/rahulkant-dbiz/testing_app/pull/10)
+
+Implemented a complete mock authentication system for development and demo purposes:
+
+**Features Added:**
+- Login page at `/login` with email/password form styled for Transport ERP branding
+- Mock API endpoints (`/api/auth/login`, `/api/auth/logout`) with test credentials
+- Dashboard landing page at `/dashboard` with user information and logout functionality
+- Session management using localStorage (development only)
+- Reusable Input component for forms
+
+**Files Created:**
+- `app/login/page.tsx` - Login page with Transport ERP themed styling
+- `app/dashboard/page.tsx` - Dashboard with placeholder widgets
+- `app/api/auth/login/route.ts` - Mock login API
+- `app/api/auth/logout/route.ts` - Mock logout API
+- `components/Input.tsx` - Reusable form input component
+- `lib/auth.ts` - Session management utilities
+- Test files for all components
+
+**Test Credentials:**
+- Admin: `admin@transport.com` / `admin123`
+- Dispatcher: `dispatcher@transport.com` / `dispatch123`
+- Driver: `driver@transport.com` / `driver123`
+
+**Important Notes:**
+- This is a mock implementation for development/demo only
+- All auth files include security warnings documenting limitations
+- Uses localStorage for session storage (not production-safe)
+- No password hashing, rate limiting, or CSRF protection
+- Production implementation will require proper security measures

@@ -222,3 +222,44 @@ Session token is stored in an HTTP-only cookie. Refresh tokens extend sessions u
 | Info | New shipment assigned to driver |
 | Success | Invoice paid |
 | Warning | Vehicle due for maintenance |
+
+---
+
+## Recent Changes
+
+### Authentication System Implementation (June 2026)
+**PR:** https://github.com/rahulkant-dbiz/testing_app/pull/13
+
+Implemented complete authentication system with login and logout functionality:
+
+**Files Added:**
+- `lib/auth.ts` - Mock authentication utilities with session management
+- `lib/auth-context.tsx` - React Context for global auth state
+- `app/api/auth/login/route.ts` - Login API endpoint with input validation
+- `app/api/auth/logout/route.ts` - Logout API endpoint
+- `app/api/auth/session/route.ts` - Session validation endpoint
+- `app/login/page.tsx` - Login page with gradient UI and form validation
+- `app/dashboard/page.tsx` - Protected dashboard with user info and stats widgets
+- `components/UserMenu.tsx` - User dropdown menu with avatar and logout
+- `middleware.ts` - Route protection middleware
+
+**Files Modified:**
+- `app/layout.tsx` - Added AuthProvider wrapper
+- `app/page.tsx` - Redirect logic for authenticated/unauthenticated users
+- `app/globals.css` - Replaced Tailwind CSS with plain CSS (due to v4 installation issues)
+
+**Key Features:**
+- Mock authentication with single admin user (admin@example.com / admin123)
+- Session management using localStorage (mock implementation)
+- Login page with modern gradient design, remember me checkbox
+- Dashboard with Fleet Status, Shipments, Revenue, and On-time Rate widgets
+- User menu with avatar, role display, and logout functionality
+- Route protection with automatic redirects
+- Input validation with trim() to prevent whitespace-only inputs
+- Demo credentials hidden in production builds
+
+**Testing:**
+- 11 auth API tests passing (validateCredentials, createSession, validateSession, deleteSession)
+- Build successful with Next.js 16.2.7
+
+**Security Note:** This is a mock implementation for development. Production requires HTTP-only cookies, crypto-secure tokens, database-backed sessions, password hashing, rate limiting, and CSRF protection.

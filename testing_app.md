@@ -222,3 +222,34 @@ Session token is stored in an HTTP-only cookie. Refresh tokens extend sessions u
 | Info | New shipment assigned to driver |
 | Success | Invoice paid |
 | Warning | Vehicle due for maintenance |
+
+---
+
+## Recent Changes
+
+### Authentication System Implementation (June 2026)
+**Feature:** Login and logout pages with mock authentication
+**Files Modified:**
+- `lib/auth.ts` - Core authentication library with session management
+- `app/login/page.tsx` - Login page with form validation
+- `app/dashboard/page.tsx` - Protected dashboard with user info and widgets
+- `components/ProtectedRoute.tsx` - Route protection wrapper
+- `components/Input.tsx` - Reusable form input component
+
+**Implementation Details:**
+- Mock authentication using localStorage for session storage
+- 5 test user accounts covering all roles (Admin, Dispatcher, Driver, Accountant, Viewer)
+- Session expiration: 8 hours default, 30 days with "remember me"
+- SSR-compatible with guards for server-side rendering
+- Comprehensive test coverage (21 tests)
+
+**Demo Accounts:**
+- admin@transport.com / admin123
+- dispatch@transport.com / dispatch123
+- driver@transport.com / driver123
+- accountant@transport.com / account123
+- viewer@transport.com / viewer123
+
+**Note:** This is mock authentication for development only. Production requires backend API with secure HTTP-only cookies, password hashing, and CSRF protection.
+
+**PR:** https://github.com/rahulkant-dbiz/testing_app/pull/12
